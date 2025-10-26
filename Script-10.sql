@@ -1,0 +1,38 @@
+CREATE ROLE backend_dev LOGIN PASSWORD 'backend123';
+CREATE ROLE bi_dev LOGIN PASSWORD 'bidev123';
+CREATE ROLE data_engineer LOGIN PASSWORD 'engineer123';
+
+GRANT USAGE ON SCHEMA SALAM TO backend_dev;
+GRANT USAGE ON SCHEMA SALAM TO bi_dev;
+GRANT USAGE ON SCHEMA SALAM TO data_engineer;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA SALAM TO backend_dev;
+GRANT SELECT ON ALL TABLES IN SCHEMA SALAM TO bi_dev;
+GRANT ALL PRIVILEGES ON SCHEMA SALAM TO data_engineer;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA SALAM TO data_engineer;
+
+SET ROLE backend_dev;
+SET search_path TO SALAM;
+
+SELECT * FROM SALAM.mahasiswas;
+INSERT INTO SALAM.mahasiswas (nim, nama, umur) VALUES ('1267050099', 'Dewi', 21);
+UPDATE SALAM.mahasiswas SET umur = 22 WHERE nim = '1267050099';
+DELETE FROM SALAM.mahasiswas WHERE nim = '1267050099';
+DROP TABLE SALAM.mahasiswas;
+RESET ROLE;
+
+SET ROLE bi_dev;
+SET search_path TO SALAM;
+SELECT * FROM SALAM.mahasiswas;
+RESET ROLE;
+
+
+SET ROLE data_engineer;
+SET search_path TO SALAM;
+SELECT * FROM mahasiswas;
+INSERT INTO SALAM.mahasiswas (nim, nama, umur) VALUES ('1287050111', 'Sari', 24);
+UPDATE SALAM.mahasiswas SET umur = 23 WHERE nim = '1287050111';
+DELETE FROM mahasiswas WHERE nim = '1287050111';
+CREATE TABLE SALAM.test_table (id SERIAL PRIMARY KEY, note TEXT);
+DROP TABLE SALAM.mahasiswas;
+RESET ROLE;
